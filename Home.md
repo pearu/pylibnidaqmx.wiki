@@ -1,10 +1,10 @@
-= Introduction =
+# Introduction
 
 PyLibNIDAQmx provides a Python package `nidaqmx` that wraps the [NI-DAQmx driver software](http://www.ni.com/dataacquisition/nidaqmx.htm) for Python using [ctypes](http://docs.python.org/library/ctypes.html).
 
 The package is tested with NI-DAQwx library version 8.0 using [PCI-6602](http://sine.ni.com/nips/cds/view/p/lang/en/nid/1123 PCI-6602) and [PCIe-6259](http://sine.ni.com/nips/cds/view/p/lang/en/nid/201814) cards on openSUSE 11.0 Linux.
 
-= Basic usage =
+# Basic usage
 
 The `nidaqmx` Python package provides the following classes:
 
@@ -34,17 +34,17 @@ Here follows an example how to generate voltage:
 and example how to measure and plot the voltage:
 
 ```python
-   >>> from nidaqmx import AnalogInputTask
-   >>> import numpy as np
-   >>> task = AnalogInputTask()
-   >>> task.create_voltage_channel('Dev1/ai16', terminal = 'rse', min_val=-10.0, max_val=10.0)
-   >>> task.configure_timing_sample_clock(rate = 1000.0)
-   >>> task.start()
-   >>> data = task.read(2000, fill_mode='group_by_channel')
-   >>> del task
-   >>> from pylab import plot, show
-   >>> plot (data)
-   >>> show ()
+>>> from nidaqmx import AnalogInputTask
+>>> import numpy as np
+>>> task = AnalogInputTask()
+>>> task.create_voltage_channel('Dev1/ai16', terminal = 'rse', min_val=-10.0, max_val=10.0)
+>>> task.configure_timing_sample_clock(rate = 1000.0)
+>>> task.start()
+>>> data = task.read(2000, fill_mode='group_by_channel')
+>>> del task
+>>> from pylab import plot, show
+>>> plot (data)
+>>> show ()
 ```
 
 If `Dev1/ao2` and `Dev1/ai16` are directly connected then you should see
