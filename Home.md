@@ -17,21 +17,23 @@ See also [PyLibNIDAQmx Documentation](http://sysbio.ioc.ee/download/software/pyl
 
 Here follows an example how to generate voltage:
 
-`>>> from nidaqmx import AnalogOutputTask`
-`>>> import numpy as np`
-`>>> data = 9.95*np.sin(np.arange(1000, dtype=np.float64)*2*np.pi/1000)`
-`>>> task = AnalogOutputTask()`
-`>>> task.create_voltage_channel('Dev1/ao2', min_val=-10.0, max_val=10.0)`
-`>>> task.configure_timing_sample_clock(rate = 1000.0)`
-`>>> task.write(data, auto_start=False)`
-`>>> task.start()`
-`>>> raw_input('Generating voltage continuously. Press Enter to interrupt..')`
-`>>> task.stop()`
-`>>> del task`
-
+```python
+>>> from nidaqmx import AnalogOutputTask
+>>> import numpy as np
+>>> data = 9.95*np.sin(np.arange(1000, dtype=np.float64)*2*np.pi/1000)
+>>> task = AnalogOutputTask()
+>>> task.create_voltage_channel('Dev1/ao2', min_val=-10.0, max_val=10.0)
+>>> task.configure_timing_sample_clock(rate = 1000.0)
+>>> task.write(data, auto_start=False)
+>>> task.start()
+>>> raw_input('Generating voltage continuously. Press Enter to interrupt..')
+>>> task.stop()
+>>> del task
+```
 
 and example how to measure and plot the voltage:
 
+```python
    >>> from nidaqmx import AnalogInputTask
    >>> import numpy as np
    >>> task = AnalogInputTask()
@@ -43,6 +45,7 @@ and example how to measure and plot the voltage:
    >>> from pylab import plot, show
    >>> plot (data)
    >>> show ()
+```
 
 If `Dev1/ao2` and `Dev1/ai16` are directly connected then you should see
 two sine waves plotted to screen.
