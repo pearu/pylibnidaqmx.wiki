@@ -1,5 +1,3 @@
-# Introduction
-
 PyLibNIDAQmx provides a Python package `nidaqmx` that wraps the [NI-DAQmx driver software](http://www.ni.com/dataacquisition/nidaqmx.htm) for Python using [ctypes](http://docs.python.org/library/ctypes.html).
 
 The package is tested with NI-DAQwx library version 8.0 using [PCI-6602](http://sine.ni.com/nips/cds/view/p/lang/en/nid/1123 PCI-6602) and [PCIe-6259](http://sine.ni.com/nips/cds/view/p/lang/en/nid/201814) cards on openSUSE 11.0 Linux.
