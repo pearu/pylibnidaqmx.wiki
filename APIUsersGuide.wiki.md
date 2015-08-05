@@ -1,6 +1,6 @@
 # Overview
 
-See also auto-generated [API documentation of nidaqmx](http://pylibnidaqmx.googlecode.com/svn/trunk/apidocs/index.html).
+See also auto-generated [API documentation of nidaqmx](https://sysbio.ioc.ee/download/software/pylibnidaqmx/index.html).
 
 The `nidaqmx` Python package provides 6 classes to create
 NIDAQmx tasks:
